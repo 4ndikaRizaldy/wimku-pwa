@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>WIMKU</title>
+<meta name="theme-color" content="#4f46e5">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="WIMKU">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#4f46e5;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+#app{position:fixed;inset:0;width:100%;height:100%;border:0;background:#f4f6fb}
+#splash{position:fixed;inset:0;background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;z-index:5;transition:opacity .4s}
+#splash img{width:96px;height:96px;border-radius:24px;box-shadow:0 12px 32px rgba(0,0,0,.25)}
+#splash h1{margin:0;letter-spacing:2px}#splash p{margin:0;opacity:.85}
+.spin{width:34px;height:34px;border:4px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+#install{position:fixed;left:16px;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));background:#fff;color:#17203a;border-radius:16px;padding:14px 16px;box-shadow:0 10px 32px rgba(0,0,0,.25);display:none;align-items:center;gap:12px;z-index:9}
+#install img{width:44px;height:44px;border-radius:12px}
+#install b{display:block}#install small{color:#667}
+#install button{background:#4f46e5;color:#fff;border:0;padding:10px 16px;border-radius:10px;font-weight:700;cursor:pointer}
+#install .x{background:#eef;color:#334;padding:10px 12px}
+#offline{position:fixed;inset:0;background:#f4f6fb;color:#17203a;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px;z-index:8}
+#offline button{background:#4f46e5;color:#fff;border:0;padding:12px 22px;border-radius:12px;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<div id="splash"><img src="icons/icon-512.png" alt="WIMKU"><h1>WIMKU</h1><p>Database Komunitas</p><div class="spin"></div></div>
+<iframe id="app" src="https://script.google.com/macros/s/AKfycbw-6RGWpCQJCuQlrEsXwOrYSmxMrQM5suAo0Z4z-8hyLPs_KgXGcq-A1uFfAzKMl9bq/exec" allow="camera; microphone; clipboard-write" title="WIMKU"></iframe>
+<div id="offline"><div style="font-size:52px">📡</div><h2>Tidak ada koneksi internet</h2><p>WIMKU membutuhkan internet untuk memuat data.<br>Periksa koneksimu lalu coba lagi.</p><button onclick="location.reload()">Coba Lagi</button></div>
+<div id="install"><img src="icons/icon-192.png" alt=""><div style="flex:1"><b>Install WIMKU</b><small>Tambahkan ke layar utama HP</small></div><button id="installBtn">Install</button><button class="x" id="installX">✕</button></div>
+<script>
+var frame=document.getElementById('app'),splash=document.getElementById('splash');
+frame.addEventListener('load',function(){splash.style.opacity='0';setTimeout(function(){splash.remove()},450)});
+setTimeout(function(){if(splash.parentNode){splash.style.opacity='0';setTimeout(function(){splash.remove()},450)}},8000);
+function net(){document.getElementById('offline').style.display=navigator.onLine?'none':'flex'}
+window.addEventListener('online',net);window.addEventListener('offline',net);net();
+var deferred=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferred=e;
+  if(!localStorage.getItem('wimku_install_dismissed'))document.getElementById('install').style.display='flex';});
+document.getElementById('installBtn').onclick=function(){if(!deferred)return;deferred.prompt();
+  deferred.userChoice.then(function(){deferred=null;document.getElementById('install').style.display='none'});};
+document.getElementById('installX').onclick=function(){document.getElementById('install').style.display='none';
+  localStorage.setItem('wimku_install_dismissed','1')};
+window.addEventListener('appinstalled',function(){document.getElementById('install').style.display='none'});
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
+</script>
+</body>
+</html>
