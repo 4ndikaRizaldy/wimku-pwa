@@ -1,1 +1,38 @@
-{"background_color":"#4f46e5","description":"Database Admin, Member, Prestasi, dan Post komunitas WIMKU","display":"standalone","icons":[{"purpose":"any","sizes":"192x192","src":"icons/icon-192.png","type":"image/png"},{"purpose":"any","sizes":"512x512","src":"icons/icon-512.png","type":"image/png"},{"purpose":"maskable","sizes":"192x192","src":"icons/maskable-192.png","type":"image/png"},{"purpose":"maskable","sizes":"512x512","src":"icons/maskable-512.png","type":"image/png"}],"lang":"id","name":"WIMKU - Database Komunitas","orientation":"portrait","scope":".","short_name":"WIMKU","start_url":".","theme_color":"#4f46e5"}
+{
+  "background_color": "#000000",
+  "description": "Database Admin, Member, Prestasi, dan Post komunitas WIMKU",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icons/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icons/icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "192x192",
+      "src": "icons/maskable-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icons/maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "id",
+  "name": "WIMKU - Database Komunitas",
+  "orientation": "portrait",
+  "scope": ".",
+  "short_name": "WIMKU",
+  "start_url": ".",
+  "theme_color": "#000000"
+}
